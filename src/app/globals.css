@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #f7f5f2;
+  --color-bone-deep: #efece5;
+  --color-ink: #14130f;
+  --color-ash: #8a857c;
+  --color-line: #e2ded6;
+  --color-bronze: #8c6a46;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bone font-sans text-ink;
+  }
+
+  ::selection {
+    @apply bg-ink text-bone;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-bone transition-colors duration-300 hover:bg-bronze disabled:cursor-not-allowed disabled:bg-ash/60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-ink/20 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bone;
+  }
+
+  .btn-disabled {
+    @apply inline-flex cursor-not-allowed items-center justify-center gap-2 bg-ash/30 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-bone;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center bg-red-800/90 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-red-900;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-medium uppercase tracking-[0.32em] text-ash;
+  }
+
+  .field {
+    @apply w-full border border-line bg-transparent px-4 py-3 text-sm text-ink outline-none transition-colors duration-200 placeholder:text-ash/60 focus:border-ink;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[10px] uppercase tracking-[0.24em] text-ash;
+  }
+
+  .surface {
+    @apply border border-line bg-white/60;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-left;
+  }
+
+  .table-base thead th {
+    @apply border-b border-line px-4 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-ash;
+  }
+
+  .table-base tbody td {
+    @apply border-b border-line/70 px-4 py-4 align-middle text-sm;
+  }
+
+  .table-base tbody tr {
+    @apply transition-colors hover:bg-bone-deep/60;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s both;
+}
+
+/* Swiper refinements */
+.mySwiper2 .swiper-button-next,
+.mySwiper2 .swiper-button-prev {
+  --swiper-navigation-size: 18px;
+  color: var(--color-ink);
+  background: rgb(247 245 242 / 0.9);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+}
+
+.mySwiper .swiper-slide {
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.mySwiper .swiper-slide-thumb-active {
+  opacity: 1;
+}
