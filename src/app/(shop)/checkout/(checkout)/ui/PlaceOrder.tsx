@@ -7,6 +7,8 @@ import clsx from "clsx";
 
 import { OrderSummaryRows } from "@/components";
 import { placeOrder } from "@/actions";
+import { useShallow } from "zustand/react/shallow";
+
 import { useAddressStore, useCartStore } from "@/store";
 
 export const PlaceOrder = () => {
@@ -16,8 +18,8 @@ export const PlaceOrder = () => {
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
   const address = useAddressStore((state) => state.address);
-  const { itemsInCart, subTotal, tax, total } = useCartStore((state) =>
-    state.getSummaryInformation()
+  const { itemsInCart, subTotal, tax, total } = useCartStore(
+    useShallow((state) => state.getSummaryInformation())
   );
   const cart = useCartStore((state) => state.cart);
   const clearCart = useCartStore((state) => state.clearCart);

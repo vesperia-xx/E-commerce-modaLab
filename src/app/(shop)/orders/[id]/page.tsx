@@ -24,6 +24,7 @@ export default async function OrdersByIdPage({ params }: Props) {
   if (!ok || !order) redirect("/orders");
 
   const address = order.OrderAddress;
+  const paypalEnabled = Boolean(process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID);
 
   return (
     <div className="pb-10">
@@ -99,8 +100,12 @@ export default async function OrdersByIdPage({ params }: Props) {
               <p className="border border-line px-4 py-3 text-center text-[10px] uppercase tracking-[0.2em] text-bronze">
                 Payment confirmed
               </p>
-            ) : (
+            ) : paypalEnabled ? (
               <PayPalButton amount={order.total} orderId={order.id} />
+            ) : (
+              <p className="border border-line px-4 py-3 text-center text-[10px] uppercase tracking-[0.2em] text-ash">
+                Online payment is being configured
+              </p>
             )}
           </div>
         </aside>

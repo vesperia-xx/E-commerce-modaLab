@@ -7,14 +7,18 @@ interface Props {
   children: React.ReactNode;
 }
 
-export const Providers = ({ children }: Props) => (
-  <PayPalScriptProvider
-    options={{
-      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ?? "",
-      intent: "capture",
-      currency: "USD",
-    }}
-  >
-    <SessionProvider>{children}</SessionProvider>
-  </PayPalScriptProvider>
-);
+const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+
+export const Providers = ({ children }: Props) => {
+  if (!clientId) {
+    return <SessionProvider>{children}</SessionProvider>;
+  }
+
+  return (
+    <PayPalScriptProvider
+      options={{ clientId, intent: "capture", currency: "USD" }}
+    >
+      <SessionProvider>{children}</SessionProvider>
+    </PayPalScriptProvider>
+  );
+};

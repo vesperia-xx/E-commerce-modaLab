@@ -18,7 +18,7 @@ interface Props {
 
 export const ProductMobileSlideshow = ({ images, title, className }: Props) => {
   return (
-    <div className={className}>
+    <div className={`w-full min-w-0 ${className ?? ""}`}>
       <Swiper
         pagination
         autoplay={{ delay: 4000, disableOnInteraction: true }}

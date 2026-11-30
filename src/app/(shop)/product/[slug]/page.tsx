@@ -49,7 +49,7 @@ export default async function ProductBySlugPage({ params }: Props) {
   return (
     <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
       {/* Gallery */}
-      <div>
+      <div className="min-w-0">
         <ProductMobileSlideshow
           title={product.title}
           images={product.images}
@@ -64,7 +64,7 @@ export default async function ProductBySlugPage({ params }: Props) {
       </div>
 
       {/* Details */}
-      <div className="lg:sticky lg:top-36 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-36 lg:self-start">
         <div className="flex items-center justify-between">
           <span className="eyebrow capitalize">{product.gender}</span>
           <StockLabel slug={product.slug} />

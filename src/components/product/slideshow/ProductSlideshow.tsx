@@ -24,7 +24,7 @@ export const ProductSlideshow = ({ images, title, className }: Props) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperObject>();
 
   return (
-    <div className={className}>
+    <div className={`w-full min-w-0 ${className ?? ""}`}>
       <Swiper
         style={
           {

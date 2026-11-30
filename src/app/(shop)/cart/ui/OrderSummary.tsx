@@ -5,14 +5,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { OrderSummaryRows } from "@/components";
+import { useShallow } from "zustand/react/shallow";
+
 import { useCartStore } from "@/store";
 
 export const OrderSummary = () => {
   const router = useRouter();
 
   const [loaded, setLoaded] = useState(false);
-  const { itemsInCart, subTotal, tax, total } = useCartStore((state) =>
-    state.getSummaryInformation()
+  const { itemsInCart, subTotal, tax, total } = useCartStore(
+    useShallow((state) => state.getSummaryInformation())
   );
 
   useEffect(() => {
