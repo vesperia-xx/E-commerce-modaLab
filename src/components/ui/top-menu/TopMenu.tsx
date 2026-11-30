@@ -28,20 +28,20 @@ export const TopMenu = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-bone/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur-xl">
       {/* Announcement */}
-      <div className="border-b border-line">
-        <p className="py-2.5 text-center text-[9px] uppercase tracking-[0.3em] text-ash">
+      <div className="border-b border-line/70 bg-bone/60">
+        <p className="py-2 text-center text-[12px] text-ash">
           Complimentary shipping on orders over $150
         </p>
       </div>
 
-      <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
+      <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
         {/* Mobile menu trigger */}
         <button
           onClick={openSideMenu}
           aria-label="Open menu"
-          className="-ml-2 p-2 text-ink transition-opacity hover:opacity-60 md:hidden"
+          className="-ml-2 rounded-full p-2.5 text-ink transition-colors hover:bg-bone-deep md:hidden"
         >
           <IoMenuOutline size={22} />
         </button>
@@ -50,23 +50,20 @@ export const TopMenu = () => {
         <Link
           href="/"
           aria-label="ModaLab home"
-          className="flex shrink-0 items-baseline gap-1.5"
+          className="flex shrink-0 items-baseline"
         >
-          <span className="text-[15px] font-semibold uppercase leading-none tracking-[0.42em] text-ink">
-            Moda
-          </span>
-          <span className="text-[15px] font-semibold uppercase leading-none tracking-[0.42em] text-bronze">
-            Lab
+          <span className="text-[18px] font-semibold tracking-[-0.05em] text-ink">
+            modalab<span className="text-accent">.</span>
           </span>
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="link-underline text-[10px] font-medium uppercase tracking-[0.26em] text-ink/80 transition-colors hover:text-ink"
+              className="rounded-full px-4 py-2 text-[13px] font-medium text-ink/70 transition-colors hover:bg-bone-deep hover:text-accent"
             >
               {link.label}
             </Link>
@@ -78,7 +75,7 @@ export const TopMenu = () => {
           <Link
             href="/search"
             aria-label="Search"
-            className="p-2 text-ink transition-opacity hover:opacity-60"
+            className="rounded-full p-2.5 text-ink transition-colors hover:bg-bone-deep hover:text-accent"
           >
             <IoSearchOutline size={20} />
           </Link>
@@ -86,11 +83,11 @@ export const TopMenu = () => {
           <Link
             href={totalItemsInCart === 0 && loaded ? "/empty" : "/cart"}
             aria-label="Shopping bag"
-            className="relative p-2 text-ink transition-opacity hover:opacity-60"
+            className="relative rounded-full p-2.5 text-ink transition-colors hover:bg-bone-deep hover:text-accent"
           >
             <IoBagOutline size={20} />
             {loaded && totalItemsInCart > 0 && (
-              <span className="fade-in absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[9px] font-medium leading-none text-bone">
+              <span className="fade-in absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-white">
                 {totalItemsInCart}
               </span>
             )}
@@ -98,7 +95,7 @@ export const TopMenu = () => {
 
           <button
             onClick={openSideMenu}
-            className="hidden p-2 text-[10px] font-medium uppercase tracking-[0.26em] text-ink transition-opacity hover:opacity-60 md:block"
+            className="hidden rounded-full px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-bone-deep hover:text-accent md:block"
           >
             Menu
           </button>

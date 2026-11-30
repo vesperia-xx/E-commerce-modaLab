@@ -6,7 +6,7 @@ export default function NewAccountPage() {
   return (
     <div>
       <p className="eyebrow">Join ModaLab</p>
-      <h1 className="mt-4 font-display text-4xl text-ink">Create an account</h1>
+      <h1 className="mt-4 text-4xl text-ink">Create an account</h1>
       <p className="mt-3 text-sm text-ash">
         Save your details and move through checkout faster.
       </p>

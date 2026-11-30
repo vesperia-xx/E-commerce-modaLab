@@ -15,7 +15,7 @@ export default function CheckoutPage() {
             <p className="eyebrow">Your pieces</p>
             <Link
               href="/cart"
-              className="link-underline text-[10px] uppercase tracking-[0.22em] text-ink"
+              className="link-underline text-[12px] font-medium text-ink"
             >
               Edit bag
             </Link>

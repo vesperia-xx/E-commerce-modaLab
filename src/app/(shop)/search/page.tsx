@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
       {term && products.length === 0 && (
         <div className="border-t border-line py-20 text-center">
-          <p className="font-display text-2xl text-ink">No pieces found.</p>
+          <p className="text-2xl text-ink">No pieces found.</p>
           <p className="mt-2 text-sm text-ash">
             Try a fabric, a category, or a broader term.
           </p>

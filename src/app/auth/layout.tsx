@@ -12,7 +12,7 @@ export default async function AuthLayout({
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6 py-20">
-      <div className="w-full max-w-sm">{children}</div>
+      <div className="surface w-full max-w-md p-8 sm:p-10">{children}</div>
     </main>
   );
 }

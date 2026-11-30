@@ -45,7 +45,7 @@ export const LoginForm = () => {
 
       <div aria-live="polite" aria-atomic="true">
         {state === "CredentialsSignin" && (
-          <p className="flex items-center gap-2 text-[12px] text-red-800">
+          <p className="flex items-center gap-2 text-[12px] text-red-600">
             <IoInformationOutline size={16} />
             Incorrect email or password.
           </p>

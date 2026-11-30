@@ -48,7 +48,7 @@ export const RegisterForm = () => {
           {...register("name", { required: true })}
         />
         {errors.name && (
-          <p className="mt-1 text-[11px] text-red-800">Your name is required.</p>
+          <p className="mt-1 text-[11px] text-red-600">Your name is required.</p>
         )}
       </div>
 
@@ -64,7 +64,7 @@ export const RegisterForm = () => {
           {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
         />
         {errors.email && (
-          <p className="mt-1 text-[11px] text-red-800">
+          <p className="mt-1 text-[11px] text-red-600">
             Enter a valid email address.
           </p>
         )}
@@ -82,14 +82,14 @@ export const RegisterForm = () => {
           {...register("password", { required: true, minLength: 6 })}
         />
         {errors.password && (
-          <p className="mt-1 text-[11px] text-red-800">
+          <p className="mt-1 text-[11px] text-red-600">
             Use at least 6 characters.
           </p>
         )}
       </div>
 
       {errorMessage && (
-        <p className="text-[12px] text-red-800">{errorMessage}</p>
+        <p className="text-[12px] text-red-600">{errorMessage}</p>
       )}
 
       <button

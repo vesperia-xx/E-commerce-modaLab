@@ -53,7 +53,7 @@ export default async function OrdersByIdPage({ params }: Props) {
                     >
                       {item.product.title}
                     </Link>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">
+                    <p className="mt-1 text-[12px] font-medium text-ash">
                       Size {item.size} · Qty {item.quantity}
                     </p>
                   </div>
@@ -68,7 +68,7 @@ export default async function OrdersByIdPage({ params }: Props) {
         </section>
 
         <aside className="surface h-fit p-7">
-          <h2 className="font-display text-2xl text-ink">Delivery</h2>
+          <h2 className="text-2xl text-ink">Delivery</h2>
 
           <div className="mt-5 space-y-0.5 text-sm text-ink/80">
             <p className="font-medium text-ink">
@@ -85,7 +85,7 @@ export default async function OrdersByIdPage({ params }: Props) {
 
           <div className="my-8 h-px bg-line" />
 
-          <h2 className="font-display text-2xl text-ink">Summary</h2>
+          <h2 className="text-2xl text-ink">Summary</h2>
           <div className="mt-5">
             <OrderSummaryRows
               itemsInCart={order.itemsInOrder}
@@ -97,13 +97,13 @@ export default async function OrdersByIdPage({ params }: Props) {
 
           <div className="mt-8">
             {order.isPaid ? (
-              <p className="border border-line px-4 py-3 text-center text-[10px] uppercase tracking-[0.2em] text-bronze">
+              <p className="rounded-2xl border border-line bg-white px-4 py-3 text-center text-[12px] font-medium text-accent">
                 Payment confirmed
               </p>
             ) : paypalEnabled ? (
               <PayPalButton amount={order.total} orderId={order.id} />
             ) : (
-              <p className="border border-line px-4 py-3 text-center text-[10px] uppercase tracking-[0.2em] text-ash">
+              <p className="rounded-2xl border border-line bg-white px-4 py-3 text-center text-[12px] font-medium text-ash">
                 Online payment is being configured
               </p>
             )}

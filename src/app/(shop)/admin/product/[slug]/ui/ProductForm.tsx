@@ -209,7 +209,7 @@ export const ProductForm = ({ product, categories }: Props) => {
               <button
                 type="button"
                 onClick={() => deleteProductImage(image.id, image.url)}
-                className="mt-2 w-full border border-line py-2 text-[10px] uppercase tracking-[0.2em] text-ash transition-colors hover:border-red-800 hover:text-red-800"
+                className="mt-2 w-full rounded-full border border-line py-2 text-[12px] font-medium text-ash transition-colors hover:border-red-600 hover:text-red-600"
               >
                 Delete
               </button>

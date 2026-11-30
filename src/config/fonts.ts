@@ -1,18 +1,15 @@
-import { Inter, Instrument_Serif } from "next/font/google";
-
-export const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import { Geist } from "next/font/google";
 
 /**
- * Editorial display face used for headings and product titles.
- * Exported as `titleFont` so existing imports keep working.
+ * A single geometric sans across the whole storefront.
+ * The old `inter` / `titleFont` exports are kept as aliases so no component
+ * import has to change, but everything now resolves to the same typeface.
  */
-export const titleFont = Instrument_Serif({
+export const geist = Geist({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif-display",
+  variable: "--font-geist",
   display: "swap",
 });
+
+export const inter = geist;
+export const titleFont = geist;

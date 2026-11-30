@@ -19,10 +19,10 @@ export default async function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="border-t border-line py-20 text-center">
-          <p className="font-display text-2xl">No orders yet.</p>
+          <p className="text-2xl">No orders yet.</p>
           <Link
             href="/products"
-            className="link-underline mt-3 inline-block text-[10px] uppercase tracking-[0.22em]"
+            className="link-underline mt-3 inline-block text-[12px] font-medium"
           >
             Browse the collection
           </Link>
@@ -51,7 +51,7 @@ export default async function OrdersPage() {
                     <span
                       className={clsx(
                         "inline-flex items-center gap-1.5 text-[11px]",
-                        order.isPaid ? "text-bronze" : "text-ash"
+                        order.isPaid ? "text-accent" : "text-ash"
                       )}
                     >
                       <IoCardOutline size={14} />
@@ -61,7 +61,7 @@ export default async function OrdersPage() {
                   <td className="text-right">
                     <Link
                       href={`/orders/${order.id}`}
-                      className="link-underline text-[10px] uppercase tracking-[0.2em]"
+                      className="link-underline text-[12px] font-medium"
                     >
                       View order
                     </Link>

@@ -40,7 +40,7 @@ export default async function AdminOrdersPage() {
                 <td className="text-right">
                   <Link
                     href={`/orders/${order.id}`}
-                    className="link-underline text-[10px] uppercase tracking-[0.2em]"
+                    className="link-underline text-[12px] font-medium"
                   >
                     View order
                   </Link>

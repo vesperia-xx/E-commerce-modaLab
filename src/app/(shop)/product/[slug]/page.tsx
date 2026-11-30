@@ -70,28 +70,28 @@ export default async function ProductBySlugPage({ params }: Props) {
           <StockLabel slug={product.slug} />
         </div>
 
-        <h1 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
+        <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
           {product.title}
         </h1>
 
-        <p className="mt-5 text-lg tabular-nums text-ink">
+        <p className="mt-5 text-xl font-medium tabular-nums text-ink">
           {currencyFormat(product.price)}
         </p>
 
         <AddToCart product={product} />
 
         <div className="mt-12 border-t border-line pt-6">
-          <h2 className="text-[10px] uppercase tracking-[0.24em] text-ash">
+          <h2 className="text-[13px] font-medium text-ink">
             Details &amp; fit
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink/75">
+          <p className="mt-4 text-sm leading-relaxed text-ash">
             {product.description}
           </p>
 
-          <ul className="mt-6 space-y-2 text-[12px] text-ash">
-            <li>— Cut and sewn in small batches</li>
-            <li>— Free returns within 30 days</li>
-            <li>— Care instructions on the internal label</li>
+          <ul className="mt-6 space-y-2 text-[13px] text-ash">
+            <li>Cut and sewn in small batches</li>
+            <li>Free returns within 30 days</li>
+            <li>Care instructions on the internal label</li>
           </ul>
         </div>
       </div>

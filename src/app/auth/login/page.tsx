@@ -6,7 +6,7 @@ export default function LoginPage() {
   return (
     <div>
       <p className="eyebrow">Welcome back</p>
-      <h1 className="mt-4 font-display text-4xl text-ink">Sign in</h1>
+      <h1 className="mt-4 text-4xl text-ink">Sign in</h1>
       <p className="mt-3 text-sm text-ash">
         Access your orders, saved address, and checkout.
       </p>

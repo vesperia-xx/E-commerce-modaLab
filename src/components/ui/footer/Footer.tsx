@@ -22,15 +22,12 @@ const STUDIO = [
 
 export const Footer = () => {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-28 border-t border-line bg-white/60">
       <div className="mx-auto grid w-full max-w-[1400px] gap-12 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
-          <Link href="/" className="flex items-baseline gap-1.5">
-            <span className="text-sm font-semibold uppercase tracking-[0.42em] text-ink">
-              Moda
-            </span>
-            <span className="text-sm font-semibold uppercase tracking-[0.42em] text-bronze">
-              Lab
+          <Link href="/" className="flex items-baseline">
+            <span className="text-[18px] font-semibold tracking-[-0.05em] text-ink">
+              modalab<span className="text-accent">.</span>
             </span>
           </Link>
 
@@ -46,7 +43,7 @@ export const Footer = () => {
       </div>
 
       <div className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-5 py-6 text-[9px] uppercase tracking-[0.24em] text-ash sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-5 py-6 text-[12px] text-ash sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>© {new Date().getFullYear()} ModaLab. All rights reserved.</span>
           <span className="flex gap-6">
             <span>Privacy</span>
@@ -68,15 +65,13 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-[9px] font-medium uppercase tracking-[0.3em] text-ash">
-        {title}
-      </h3>
+      <h3 className="text-[13px] font-semibold text-ink">{title}</h3>
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
-              className="link-underline text-sm text-ink/80 transition-colors hover:text-ink"
+              className="link-underline text-sm text-ash transition-colors hover:text-accent"
             >
               {link.label}
             </Link>

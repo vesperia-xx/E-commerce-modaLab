@@ -15,27 +15,27 @@ export const QuantitySelector = ({ quantity, onQuantityChanged }: Props) => {
 
   return (
     <div className="mt-8">
-      <h3 className="mb-4 text-[10px] uppercase tracking-[0.24em] text-ash">
-        Quantity
-      </h3>
+      <h3 className="mb-4 text-[13px] font-medium text-ink">Quantity</h3>
 
-      <div className="inline-flex items-center border border-line">
+      <div className="inline-flex items-center rounded-full border border-line bg-white">
         <button
           type="button"
           onClick={() => onValueChanged(-1)}
           aria-label="Decrease quantity"
-          className="p-3 text-ink transition-opacity hover:opacity-50"
+          className="px-4 py-2.5 text-ink transition-colors hover:text-accent"
         >
           <IoRemoveOutline size={16} />
         </button>
 
-        <span className="w-10 text-center text-sm tabular-nums">{quantity}</span>
+        <span className="w-8 text-center text-sm font-medium tabular-nums">
+          {quantity}
+        </span>
 
         <button
           type="button"
           onClick={() => onValueChanged(1)}
           aria-label="Increase quantity"
-          className="p-3 text-ink transition-opacity hover:opacity-50"
+          className="px-4 py-2.5 text-ink transition-colors hover:text-accent"
         >
           <IoAddOutline size={16} />
         </button>

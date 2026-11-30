@@ -29,7 +29,7 @@ export const StockLabel = ({ slug }: Props) => {
   return (
     <span className="eyebrow flex items-center gap-2">
       <span
-        className={stock > 0 ? "h-1.5 w-1.5 bg-bronze" : "h-1.5 w-1.5 bg-red-800"}
+        className={stock > 0 ? "h-1.5 w-1.5 rounded-full bg-accent" : "h-1.5 w-1.5 rounded-full bg-red-600"}
       />
       {stock > 0 ? `${stock} available` : "Sold out"}
     </span>

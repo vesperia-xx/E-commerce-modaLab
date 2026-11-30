@@ -22,17 +22,17 @@ export const ProductGridItem = ({ product }: Props) => {
       onMouseLeave={() => setDisplayImage(product.images[0])}
     >
       <Link href={`/product/${product.slug}`} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden bg-bone-deep">
+        <div className="relative aspect-[4/5] w-full min-w-0 overflow-hidden rounded-2xl bg-bone-deep">
           <ProductImage
             src={displayImage}
             alt={product.title}
             width={600}
             height={800}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
 
           {product.inStock === 0 && (
-            <span className="absolute left-3 top-3 bg-bone px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-ash">
+            <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-medium text-ash backdrop-blur-sm">
               Sold out
             </span>
           )}
@@ -40,19 +40,19 @@ export const ProductGridItem = ({ product }: Props) => {
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <Link
             href={`/product/${product.slug}`}
-            className="text-[13px] leading-snug text-ink transition-colors hover:text-bronze"
+            className="text-sm font-medium leading-snug text-ink transition-colors hover:text-accent"
           >
             {product.title}
           </Link>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">
+          <p className="mt-1 text-[11px] capitalize text-ash">
             {product.gender === "kid" ? "Kids" : product.gender}
           </p>
         </div>
 
-        <span className="shrink-0 text-[13px] tabular-nums text-ink">
+        <span className="shrink-0 text-sm font-medium tabular-nums text-ink">
           {currencyFormat(product.price)}
         </span>
       </div>

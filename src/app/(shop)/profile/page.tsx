@@ -32,11 +32,11 @@ export default async function ProfilePage() {
 
         <div className="flex flex-col gap-4">
           <div className="surface p-8">
-            <h2 className="font-display text-2xl text-ink">Orders</h2>
+            <h2 className="text-2xl text-ink">Orders</h2>
             <p className="mt-3 text-sm text-ash">
               Review your purchases and payment status.
             </p>
-            <a href="/orders" className="link-underline mt-6 inline-block text-[10px] uppercase tracking-[0.22em]">
+            <a href="/orders" className="link-underline mt-6 inline-block text-[12px] font-medium">
               View orders
             </a>
           </div>

@@ -31,7 +31,7 @@ export const ProductsInCart = () => {
             width={88}
             height={116}
             alt={product.title}
-            className="h-28 w-20 shrink-0 object-cover"
+            className="h-28 w-20 shrink-0 rounded-xl object-cover"
           />
 
           <div className="flex flex-1 items-start justify-between gap-4">
@@ -42,7 +42,7 @@ export const ProductsInCart = () => {
               >
                 {product.title}
               </Link>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">
+              <p className="mt-1 text-[12px] font-medium text-ash">
                 Size {product.size} · Qty {product.quantity}
               </p>
             </div>

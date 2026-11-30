@@ -12,7 +12,7 @@ export default async function AddressPage() {
     return (
       <div className="border-t border-line py-20 text-center">
         <Title title="Address" subtitle="Where should we send your order?" />
-        <p className="mt-4 font-display text-2xl">Please sign in to continue.</p>
+        <p className="mt-4 text-2xl">Please sign in to continue.</p>
       </div>
     );
   }

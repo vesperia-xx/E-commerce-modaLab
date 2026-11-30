@@ -15,7 +15,7 @@ export default function CartPage() {
             <p className="eyebrow">Items</p>
             <Link
               href="/products"
-              className="link-underline text-[10px] uppercase tracking-[0.22em] text-ink"
+              className="link-underline text-[12px] font-medium text-ink"
             >
               Continue shopping
             </Link>
@@ -25,7 +25,7 @@ export default function CartPage() {
         </section>
 
         <aside className="surface h-fit p-7">
-          <h2 className="font-display text-2xl text-ink">Order summary</h2>
+          <h2 className="text-2xl text-ink">Order summary</h2>
           <div className="mt-6">
             <OrderSummary />
           </div>

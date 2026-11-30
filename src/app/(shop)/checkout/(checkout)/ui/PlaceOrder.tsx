@@ -57,10 +57,10 @@ export const PlaceOrder = () => {
   return (
     <aside className="surface h-fit p-7">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-2xl text-ink">Delivery</h2>
+        <h2 className="text-2xl text-ink">Delivery</h2>
         <Link
           href="/checkout/address"
-          className="link-underline text-[10px] uppercase tracking-[0.2em] text-ash"
+          className="link-underline text-[12px] font-medium text-ash"
         >
           Edit
         </Link>
@@ -81,7 +81,7 @@ export const PlaceOrder = () => {
 
       <div className="my-8 h-px w-full bg-line" />
 
-      <h2 className="font-display text-2xl text-ink">Summary</h2>
+      <h2 className="text-2xl text-ink">Summary</h2>
       <div className="mt-5">
         <OrderSummaryRows {...{ itemsInCart, subTotal, tax, total }} showShipping />
       </div>
@@ -92,7 +92,7 @@ export const PlaceOrder = () => {
       </p>
 
       {errorMessage && (
-        <p className="mt-4 text-[12px] text-red-800">{errorMessage}</p>
+        <p className="mt-4 text-[12px] text-red-600">{errorMessage}</p>
       )}
 
       <button

@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bone: #f7f5f2;
-  --color-bone-deep: #efece5;
-  --color-ink: #14130f;
-  --color-ash: #8a857c;
-  --color-line: #e2ded6;
-  --color-bronze: #8c6a46;
+  --color-bone: #f7f7f4;
+  --color-bone-deep: #edede8;
+  --color-paper: #ffffff;
+  --color-ink: #171717;
+  --color-ash: #6f6f6a;
+  --color-line: #e6e6e1;
+  --color-accent: #2f5bff;
+  /* Backwards-compatible alias used by existing components */
+  --color-bronze: #2f5bff;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -24,47 +27,60 @@
   }
 
   ::selection {
-    @apply bg-ink text-bone;
+    @apply bg-accent/20 text-ink;
   }
 
   h1,
   h2,
   h3 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
     text-wrap: balance;
+  }
+
+  button {
+    border-radius: 9999px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    border-radius: 1rem;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-ink px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-bone transition-colors duration-300 hover:bg-bronze disabled:cursor-not-allowed disabled:bg-ash/60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-[13px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_8px_24px_rgba(47,91,255,0.22)] disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-ash/50 disabled:shadow-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border border-ink/20 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bone;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-[13px] font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent;
   }
 
   .btn-disabled {
-    @apply inline-flex cursor-not-allowed items-center justify-center gap-2 bg-ash/30 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-bone;
+    @apply inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-full bg-line px-6 py-3 text-[13px] font-medium text-ash;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center bg-red-800/90 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-red-900;
+    @apply inline-flex items-center justify-center rounded-full bg-red-600 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-red-700;
   }
 
   .eyebrow {
-    @apply text-[10px] font-medium uppercase tracking-[0.32em] text-ash;
+    @apply text-[12px] font-medium text-ash;
   }
 
   .field {
-    @apply w-full border border-line bg-transparent px-4 py-3 text-sm text-ink outline-none transition-colors duration-200 placeholder:text-ash/60 focus:border-ink;
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-all duration-200 placeholder:text-ash/70 focus:border-accent focus:ring-4 focus:ring-accent/10;
   }
 
   .field-label {
-    @apply mb-2 block text-[10px] uppercase tracking-[0.24em] text-ash;
+    @apply mb-2 block text-[12px] font-medium text-ash;
   }
 
   .surface {
-    @apply border border-line bg-white/60;
+    @apply rounded-3xl border border-line bg-white;
   }
 
   .link-underline {
@@ -85,7 +101,7 @@
   }
 
   .table-base thead th {
-    @apply border-b border-line px-4 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-ash;
+    @apply border-b border-line px-4 py-4 text-[12px] font-medium text-ash;
   }
 
   .table-base tbody td {
@@ -100,14 +116,16 @@
 @keyframes fadeIn {
   from {
     opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .fade-in {
-  animation: fadeIn 0.5s both;
+  animation: fadeIn 0.3s both;
 }
 
 /* Swiper refinements */
@@ -115,10 +133,12 @@
 .mySwiper2 .swiper-button-prev {
   --swiper-navigation-size: 18px;
   color: var(--color-ink);
-  background: rgb(247 245 242 / 0.9);
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid var(--color-line);
   width: 44px;
   height: 44px;
   border-radius: 9999px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
 }
 
 .mySwiper .swiper-slide {

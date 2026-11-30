@@ -116,7 +116,7 @@ export const AddressForm = ({ countries, userStoredAddress = {} }: Props) => {
             {...register("rememberAddress")}
             className="h-4 w-4 accent-[#8c6a46]"
           />
-          <span className="text-[11px] uppercase tracking-[0.18em] text-ash">
+          <span className="text-[12px] text-ash">
             Save this address for next time
           </span>
         </label>

@@ -22,8 +22,8 @@ export const PayPalButton = ({ orderId, amount }: Props) => {
   if (isPending) {
     return (
       <div className="animate-pulse space-y-2 py-4" aria-label="Loading payment options">
-        <div className="h-10 bg-bone-deep" />
-        <div className="h-10 bg-bone-deep" />
+        <div className="h-10 rounded-full bg-bone-deep" />
+        <div className="h-10 rounded-full bg-bone-deep" />
       </div>
     );
   }

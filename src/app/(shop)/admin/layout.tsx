@@ -26,7 +26,7 @@ export default async function AdminLayout({
           <Link
             key={link.href}
             href={link.href}
-            className="link-underline text-[10px] uppercase tracking-[0.22em] text-ink"
+            className="link-underline text-[12px] font-medium text-ink"
           >
             {link.label}
           </Link>

@@ -9,7 +9,7 @@ export const ProductGrid = ({ products }: Props) => {
   if (products.length === 0) {
     return (
       <div className="border-t border-line py-24 text-center">
-        <p className="font-display text-2xl text-ink">Nothing here yet.</p>
+        <p className="text-2xl text-ink">Nothing here yet.</p>
         <p className="mt-2 text-sm text-ash">
           New pieces are on the way — check back shortly.
         </p>

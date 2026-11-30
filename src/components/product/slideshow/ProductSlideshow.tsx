@@ -28,8 +28,8 @@ export const ProductSlideshow = ({ images, title, className }: Props) => {
       <Swiper
         style={
           {
-            "--swiper-navigation-color": "#14130f",
-            "--swiper-pagination-color": "#14130f",
+            "--swiper-navigation-color": "#171717",
+            "--swiper-pagination-color": "#2f5bff",
           } as React.CSSProperties
         }
         spaceBetween={8}

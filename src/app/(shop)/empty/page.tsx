@@ -6,7 +6,7 @@ export default function EmptyPage() {
     <div className="flex min-h-[65vh] flex-col items-center justify-center py-24 text-center">
       <IoBagOutline size={44} className="text-ash" strokeWidth={1} />
 
-      <h1 className="mt-8 font-display text-4xl text-ink">
+      <h1 className="mt-8 text-4xl text-ink">
         Your bag is empty
       </h1>
 

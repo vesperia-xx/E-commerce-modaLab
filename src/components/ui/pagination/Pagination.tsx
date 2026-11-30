@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import Link from 'next/link';
-import clsx from 'clsx';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { IoChevronBackOutline, IoChevronForwardOutline } from 'react-icons/io5';
+import { Suspense } from "react";
+import Link from "next/link";
+import clsx from "clsx";
+import { usePathname, useSearchParams } from "next/navigation";
+import { IoChevronBackOutline, IoChevronForwardOutline } from "react-icons/io5";
 
-import { generatePaginationNumbers } from '@/utils';
+import { generatePaginationNumbers } from "@/utils";
 
 interface Props {
   totalPages: number;
@@ -16,7 +16,7 @@ const PaginationContent = ({ totalPages }: Props) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const pageString = searchParams.get('page') ?? '1';
+  const pageString = searchParams.get("page") ?? "1";
   const parsedPage = Number(pageString);
   const currentPage =
     Number.isNaN(parsedPage) || parsedPage < 1
@@ -28,7 +28,7 @@ const PaginationContent = ({ totalPages }: Props) => {
   const createPageUrl = (pageNumber: number | string) => {
     const params = new URLSearchParams(searchParams);
 
-    if (pageNumber === '...') {
+    if (pageNumber === "...") {
       return `${pathname}?${params.toString()}`;
     }
 
@@ -40,34 +40,35 @@ const PaginationContent = ({ totalPages }: Props) => {
       return `${pathname}?${params.toString()}`;
     }
 
-    params.set('page', pageNumber.toString());
+    params.set("page", pageNumber.toString());
     return `${pathname}?${params.toString()}`;
   };
 
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex text-center justify-center mt-10 mb-32">
+    <div className="mb-32 mt-14 flex justify-center">
       <nav aria-label="Pagination">
-        <ul className="flex list-style-none">
-          <li className="page-item">
+        <ul className="flex items-center gap-1.5">
+          <li>
             <Link
-              className="page-link relative block py-1.5 px-3 border-0 bg-transparent outline-none transition-all duration-300 rounded text-gray-800 hover:text-gray-800 hover:bg-gray-200 focus:shadow-none"
+              aria-label="Previous page"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent"
               href={createPageUrl(currentPage - 1)}
             >
-              <IoChevronBackOutline size={30} />
+              <IoChevronBackOutline size={20} />
             </Link>
           </li>
 
           {allPages.map((page) => (
-            <li key={page} className="page-item">
+            <li key={page}>
               <Link
+                aria-current={page === currentPage ? "page" : undefined}
                 className={clsx(
-                  'page-link relative block py-1.5 px-3 border-0 outline-none transition-all duration-300 rounded text-gray-800 hover:text-gray-800 hover:bg-gray-200 focus:shadow-none',
-                  {
-                    'bg-blue-600 shadow-sm text-white hover:text-white hover:bg-blue-700':
-                      page === currentPage,
-                  }
+                  "flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors",
+                  page === currentPage
+                    ? "bg-accent text-white shadow-[0_8px_20px_rgba(47,91,255,0.22)]"
+                    : "border border-line bg-white text-ink hover:border-accent hover:text-accent"
                 )}
                 href={createPageUrl(page)}
               >
@@ -76,12 +77,13 @@ const PaginationContent = ({ totalPages }: Props) => {
             </li>
           ))}
 
-          <li className="page-item">
+          <li>
             <Link
-              className="page-link relative block py-1.5 px-3 border-0 bg-transparent outline-none transition-all duration-300 rounded text-gray-800 hover:text-gray-800 hover:bg-gray-200 focus:shadow-none"
+              aria-label="Next page"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent"
               href={createPageUrl(currentPage + 1)}
             >
-              <IoChevronForwardOutline size={30} />
+              <IoChevronForwardOutline size={20} />
             </Link>
           </li>
         </ul>

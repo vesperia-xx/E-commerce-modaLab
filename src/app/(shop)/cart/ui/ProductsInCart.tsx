@@ -41,7 +41,7 @@ export const ProductsInCart = () => {
               width={96}
               height={128}
               alt={product.title}
-              className="h-32 w-24 object-cover"
+              className="h-32 w-24 rounded-xl object-cover"
             />
           </Link>
 
@@ -54,7 +54,7 @@ export const ProductsInCart = () => {
                 >
                   {product.title}
                 </Link>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">
+                <p className="mt-1 text-[12px] font-medium text-ash">
                   Size {product.size}
                 </p>
               </div>
@@ -74,7 +74,7 @@ export const ProductsInCart = () => {
 
               <button
                 onClick={() => removeProduct(product)}
-                className="link-underline text-[10px] uppercase tracking-[0.2em] text-ash transition-colors hover:text-red-800"
+                className="link-underline text-[12px] font-medium text-ash transition-colors hover:text-red-600"
               >
                 Remove
               </button>

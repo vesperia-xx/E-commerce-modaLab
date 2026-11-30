@@ -48,21 +48,24 @@ export const Sidebar = () => {
   return (
     <div>
       {isSideMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-ink/40" onClick={closeMenu} />
+        <div
+          className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm"
+          onClick={closeMenu}
+        />
       )}
 
       <nav
         className={clsx(
-          "fixed right-0 top-0 z-50 flex h-screen w-full max-w-[420px] transform flex-col bg-bone p-6 shadow-2xl transition-transform duration-300 ease-out",
+          "fixed right-0 top-0 z-50 flex h-screen w-full max-w-[420px] transform flex-col overflow-y-auto rounded-l-[32px] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out",
           { "translate-x-full": !isSideMenuOpen }
         )}
       >
         <div className="flex items-center justify-between">
-          <span className="eyebrow">Menu</span>
+          <span className="text-[13px] font-medium text-ash">Menu</span>
           <button
             onClick={closeMenu}
             aria-label="Close menu"
-            className="p-1 text-ink transition-opacity hover:opacity-60"
+            className="rounded-full p-2 text-ink transition-colors hover:bg-bone-deep"
           >
             <IoCloseOutline size={24} />
           </button>
@@ -71,26 +74,26 @@ export const Sidebar = () => {
         {/* Search */}
         <form onSubmit={onSearch} className="relative mt-10">
           <IoSearchOutline
-            size={16}
-            className="absolute left-0 top-1/2 -translate-y-1/2 text-ash"
+            size={18}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-ash"
           />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search pieces"
-            className="w-full border-b border-line bg-transparent py-3 pl-7 text-sm outline-none transition-colors placeholder:text-ash/70 focus:border-ink"
+            className="w-full border border-line bg-bone py-3 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-ash/70 focus:border-accent focus:bg-white"
           />
         </form>
 
         {/* Collections */}
-        <div className="mt-10 space-y-4">
+        <div className="mt-10 space-y-3">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="block font-display text-2xl text-ink transition-colors hover:text-bronze"
+              className="block text-2xl font-semibold tracking-[-0.04em] text-ink transition-colors hover:text-accent"
             >
               {link.label}
             </Link>
@@ -130,7 +133,7 @@ export const Sidebar = () => {
           {isAuthenticated && (
             <button
               onClick={() => logout()}
-              className="flex w-full items-center gap-3 px-1 py-2.5 text-left text-[10px] uppercase tracking-[0.22em] text-ink transition-colors hover:text-bronze"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-bone-deep hover:text-accent"
             >
               <IoLogOutOutline size={18} />
               Sign out
@@ -142,7 +145,7 @@ export const Sidebar = () => {
           <>
             <div className="my-6 h-px w-full bg-line" />
 
-            <span className="eyebrow">Admin</span>
+            <span className="text-[12px] font-medium text-ash">Admin</span>
             <div className="mt-4 space-y-1">
               <SideLink
                 href="/admin/products"
@@ -166,7 +169,7 @@ export const Sidebar = () => {
           </>
         )}
 
-        <p className="mt-auto pt-10 text-[9px] uppercase tracking-[0.28em] text-ash">
+        <p className="mt-auto pt-10 text-[12px] text-ash">
           Modern essentials, engineered.
         </p>
       </nav>
@@ -189,7 +192,7 @@ function SideLink({
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-3 px-1 py-2.5 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors hover:text-bronze"
+      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-bone-deep hover:text-accent"
     >
       {icon}
       {label}

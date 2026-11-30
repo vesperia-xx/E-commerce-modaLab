@@ -28,9 +28,9 @@ export default function AdminPage() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         {cards.map((card) => (
           <Link key={card.href} href={card.href} className="surface p-7">
-            <h2 className="font-display text-2xl text-ink">{card.title}</h2>
+            <h2 className="text-2xl text-ink">{card.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-ash">{card.copy}</p>
-            <span className="link-underline mt-6 inline-block text-[10px] uppercase tracking-[0.22em]">
+            <span className="link-underline mt-6 inline-block text-[12px] font-medium">
               Open
             </span>
           </Link>

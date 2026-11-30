@@ -60,12 +60,12 @@ export const AddToCart = ({ product }: Props) => {
 
         <div className="mt-3 min-h-5 text-center text-[11px]">
           {posted && !size && (
-            <span className="fade-in text-red-800">
+            <span className="fade-in text-red-600">
               Please select a size to continue.
             </span>
           )}
           {added && !posted && (
-            <span className="fade-in text-bronze">Added to your bag.</span>
+            <span className="fade-in text-accent">Added to your bag.</span>
           )}
         </div>
       </div>

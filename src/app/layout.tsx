@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { inter, titleFont } from "@/config/fonts";
+import { geist } from "@/config/fonts";
 
 import "./globals.css";
 import { Providers } from "@/components";
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${titleFont.variable}`}>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
       <body className="font-sans">
         <Providers>{children}</Providers>
       </body>
